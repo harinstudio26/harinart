@@ -1,8 +1,15 @@
 import type { MetadataRoute } from 'next';
-import { siteUrl } from './seo';
+
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [
-    { userAgent: '*', allow: '/' },
-    { userAgent: ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'], allow: '/' },
-  ], sitemap: `${siteUrl}/sitemap.xml`, host: siteUrl };
+  return {
+    rules: [
+      { userAgent: '*', allow: '/' },
+      // Search indexing and user-requested retrieval are allowed.
+      { userAgent: ['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'], allow: '/' },
+      // Exclude model-training crawlers without blocking search crawlers.
+      { userAgent: ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Bytespider', 'Meta-ExternalAgent', 'Applebot-Extended', 'anthropic-ai', 'Claude-Web'], disallow: '/' },
+    ],
+    sitemap: 'https://www.harinarts.com/sitemap.xml',
+    host: 'https://www.harinarts.com',
+  };
 }
