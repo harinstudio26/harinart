@@ -34,9 +34,9 @@ export function AnalyticsConsent() {
           localStorage.removeItem(storageKey);
           setChoice(null);
           window.harinAnalytics?.stop();
-          setOpen(true);
+          // Keep analytics off without automatically opening the settings dialog.
         }
-      } catch { setChoice(null); window.harinAnalytics?.stop(); setOpen(true); }
+      } catch { setChoice(null); window.harinAnalytics?.stop(); }
       setReady(true);
     }
     const onStorage = (event: StorageEvent) => { if (event.key === storageKey || event.key === null) sync(); };
@@ -87,7 +87,7 @@ export function AnalyticsConsent() {
         <button type="button" onClick={() => choose('accepted')} style={{ flex: 1, minWidth: 150, border: '1px solid #4b5c51', borderRadius: 8, background: '#4b5c51', color: '#fff', padding: '11px 16px', font: 'inherit', cursor: 'pointer' }}>통계 수집에 동의</button>
       </div>
       <p style={{ margin: '10px 0 0', fontSize: 13 }}>선택은 이 브라우저에 180일간 저장되며, 하단의 ‘통계 설정’에서 언제든 변경할 수 있습니다.</p>
-      {choice && <button type="button" onClick={() => setOpen(false)} style={{ marginTop: 10, border: 0, background: 'transparent', color: 'inherit', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}>현재 선택 유지하고 닫기</button>}
+      <button type="button" onClick={() => setOpen(false)} style={{ marginTop: 10, border: 0, background: 'transparent', color: 'inherit', textDecoration: 'underline', cursor: 'pointer', font: 'inherit' }}>{choice ? '현재 선택 유지하고 닫기' : '통계 수집 없이 닫기'}</button>
     </aside>}
   </>;
 }
