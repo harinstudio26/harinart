@@ -9,8 +9,8 @@ const title = '원석 헤어핀, 작은 장식에 담은 색과 손작업 이야
 const description = '유정아트공방의 원석 헤어핀 세 작품을 통해 색 조합, 자개와 금속 장식, 와이어 작업의 매력을 만나보세요.';
 export const metadata: Metadata = {
   title, description,
-  alternates: { canonical: 'https://harinart.vercel.app/blog/gemstone-hairpins' },
-  openGraph: { title, description, type: 'article', url: 'https://harinart.vercel.app/blog/gemstone-hairpins', images: [{ url: '/images/blog/gemstone-hairpin-1.jpg', width: 600, height: 450, alt: '유정아트공방에서 만든 원석 헤어핀 세 작품' }] },
+  alternates: { canonical: 'https://www.harinarts.com/blog/gemstone-hairpins' },
+  openGraph: { title, description, type: 'article', url: 'https://www.harinarts.com/blog/gemstone-hairpins', images: [{ url: '/images/blog/gemstone-hairpin-1.jpg', width: 600, height: 450, alt: '유정아트공방에서 만든 원석 헤어핀 세 작품' }] },
 };
 
 function Photo({ number, alt, caption, priority = false }: { number: number; alt: string; caption: string; priority?: boolean }) {
