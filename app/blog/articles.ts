@@ -1,8 +1,8 @@
-export type ArticleImage = { src: string; alt: string; caption: string };
+export type ArticleImage = { src: string; alt: string; caption: string; width?: number; height?: number; sourceUrl?: string };
 export type ArticleSection = {
   id: string; title: string; paragraphs: string[]; bullets?: string[];
   table?: { caption: string; headers: string[]; rows: string[][] };
-  image?: ArticleImage;
+  image?: ArticleImage; images?: ArticleImage[];
 };
 export type Article = {
   slug: string; title: string; description: string; category: string; date: string;
@@ -49,6 +49,16 @@ const archiveArticles: Article[] = [
         "title": "유약을 올린 뒤에는 기다림이 필요합니다",
         "paragraphs": [
           "원문이 소개한 흐름은 디자인과 스케치, 유약 올리기, 포인트 장식, 가마 소성과 냉각입니다. 소성이란 열을 가해 굽는 과정입니다. 색을 채우는 활동과 뜨거운 장비를 다루는 과정은 구분해서 안내받아야 하며, 식히는 시간도 완성 과정에 포함됩니다."
+        ],
+        "images": [
+          {
+            "src": "/images/blog/enamel-colors-and-process-02.jpg",
+            "alt": "붉게 달아오른 칠보 가마 내부와 받침",
+            "caption": "칠보 작업에 사용하는 가마 내부.",
+            "width": 386,
+            "height": 386,
+            "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=224151097028"
+          }
         ]
       },
       {
@@ -76,7 +86,15 @@ const archiveArticles: Article[] = [
         "href": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=224151097028&parentCategoryNo=&categoryNo=&viewDate=&isShowPopularPosts=false&from=postList",
         "label": "네이버 원문 · 2026.01.18 · 청주 칠보공예체험 유정아트공방 원데이클래스 안내"
       }
-    ]
+    ],
+    "thumbnail": {
+      "src": "/images/blog/enamel-colors-and-process-01.jpg",
+      "alt": "파란색·분홍색·검은색 직사각 장식과 매듭끈으로 만든 칠보 팔찌",
+      "caption": "다채로운 색의 칠보 장식과 매듭끈 팔찌.",
+      "width": 386,
+      "height": 350,
+      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=224151097028"
+    }
   },
   {
     "slug": "bracelet-materials-and-style",
@@ -105,6 +123,16 @@ const archiveArticles: Article[] = [
         "title": "끈의 선을 즐기는 매듭팔찌",
         "paragraphs": [
           "원문은 파라코드 팔찌, 가는 매듭실에 론델과 펜던트 등을 엮는 팔찌, 태슬이나 금속 장식으로 마무리하는 팔찌를 소개합니다. 모두 끈을 사용하지만 끈의 굵기와 장식의 크기, 매듭의 배치에 따라 분위기가 달라집니다."
+        ],
+        "images": [
+          {
+            "src": "/images/blog/bracelet-materials-and-style-02.jpg",
+            "alt": "흰색 원통형 받침에 놓인 빨강·파랑·다색 매듭 팔찌 세 개",
+            "caption": "서로 다른 색의 끈으로 엮은 매듭 팔찌.",
+            "width": 773,
+            "height": 580,
+            "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=223694720872"
+          }
         ]
       },
       {
@@ -139,7 +167,15 @@ const archiveArticles: Article[] = [
         "href": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=223694720872&parentCategoryNo=&categoryNo=&viewDate=&isShowPopularPosts=false&from=postList",
         "label": "네이버 원문 · 2024.12.16 · 청주유정아트공방 팔찌만들기 원데이체험 주문제작"
       }
-    ]
+    ],
+    "thumbnail": {
+      "src": "/images/blog/bracelet-materials-and-style-01.jpg",
+      "alt": "초록색·보라색·갈색 구슬 팔찌들이 나무판 위에 놓인 모습",
+      "caption": "색과 무늬가 다양한 구슬 팔찌.",
+      "width": 773,
+      "height": 580,
+      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=223694720872"
+    }
   },
   {
     "slug": "polymer-cutlery-festival-preparation",
@@ -168,6 +204,16 @@ const archiveArticles: Article[] = [
         "title": "동그랗게 굴리고 길게 밀어 만드는 무늬",
         "paragraphs": [
           "원문은 여러 색의 클레이를 굴리고 밀고 꼬아 장식을 만드는 활동을 소개합니다. 폴리머클레이는 모양을 잡은 뒤 제품에 맞는 조건으로 오븐에서 굳히는 재료입니다. 색을 고르는 일과 손으로 형태를 만드는 일이 한 소품 안에서 이어집니다."
+        ],
+        "images": [
+          {
+            "src": "/images/blog/polymer-cutlery-festival-preparation-02.jpg",
+            "alt": "분홍색과 초록색 무늬 손잡이를 단 티포크와 티스푼",
+            "caption": "분홍색과 초록색 계열의 폴리머 티스푼·티포크.",
+            "width": 386,
+            "height": 386,
+            "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=223598009468"
+          }
         ]
       },
       {
@@ -202,7 +248,15 @@ const archiveArticles: Article[] = [
         "href": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=223598009468&parentCategoryNo=&categoryNo=&viewDate=&isShowPopularPosts=false&from=postList",
         "label": "네이버 원문 · 2024.09.27 · 충북 교육도서관 북페스티벌 폴리머 티스푼 티포크 만들기체험"
       }
-    ]
+    ],
+    "thumbnail": {
+      "src": "/images/blog/polymer-cutlery-festival-preparation-01.jpg",
+      "alt": "초록 바탕에 분홍·노랑·하늘색 무늬를 넣은 커트러리 손잡이 두 개",
+      "caption": "여러 색이 어우러진 폴리머 커트러리 손잡이.",
+      "width": 773,
+      "height": 773,
+      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=223598009468"
+    }
   },
   {
     "slug": "jincheon-sewing-class-record",
@@ -265,7 +319,15 @@ const archiveArticles: Article[] = [
         "href": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=221333911201&categoryNo=0&parentCategoryNo=0&viewDate=&currentPage=1&postListTopCurrentPage=&from=postList",
         "label": "네이버 원문 · 2018.08.07 · 유정아트공방 태교수업 출강 진천보건소에 다녀오다"
       }
-    ]
+    ],
+    "thumbnail": {
+      "src": "/images/blog/jincheon-sewing-class-record-01.jpg",
+      "alt": "토끼 모양 천 인형에 솜을 넣는 손과 탁자 위의 인형·솜 재료",
+      "caption": "천 인형에 솜을 넣고 마무리하는 바느질 과정.",
+      "width": 773,
+      "height": 580,
+      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=221333911201"
+    }
   },
   {
     "slug": "enamel-bookmark-artwork",
@@ -328,7 +390,15 @@ const archiveArticles: Article[] = [
         "href": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220823758437&categoryNo=0&parentCategoryNo=0&viewDate=&currentPage=1&postListTopCurrentPage=&from=postList",
         "label": "네이버 원문 · 2016.09.29 · 칠보책갈피"
       }
-    ]
+    ],
+    "thumbnail": {
+      "src": "/images/blog/enamel-bookmark-artwork-01.jpg",
+      "alt": "보라색 받침에 놓인 길쭉한 직사각 장식과 다색 매듭끈 책갈피",
+      "caption": "초록·노랑·회색 계열의 직사각 장식과 다채로운 매듭끈.",
+      "width": 743,
+      "height": 557,
+      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220823758437"
+    }
   },
   {
     "slug": "square-enamel-knot-bracelet",
@@ -391,7 +461,15 @@ const archiveArticles: Article[] = [
         "href": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220823755589&categoryNo=0&parentCategoryNo=0&viewDate=&currentPage=1&postListTopCurrentPage=&from=postList",
         "label": "네이버 원문 · 2016.09.29 · 칠보사각 매듭팔찌"
       }
-    ]
+    ],
+    "thumbnail": {
+      "src": "/images/blog/square-enamel-knot-bracelet-01.jpg",
+      "alt": "검은 진열대에 놓인 색색의 매듭 끈과 칠보 장식 팔찌",
+      "caption": "칠보 장식과 다양한 색상의 매듭 끈을 조합한 팔찌.",
+      "width": 743,
+      "height": 557,
+      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220823755589"
+    }
   },
   {
     "slug": "napkin-fan-broadcast-record",
@@ -490,6 +568,24 @@ const archiveArticles: Article[] = [
         "title": "유약을 올리는 단계와 소성의 기다림",
         "paragraphs": [
           "글에는 유약을 올린 작품과 가마에서 굽는 과정, 소성 전 학생 작품에 대한 설명이 있습니다. 칠보 수업은 색을 선택하고 올리는 활동 뒤에 열을 사용하는 단계가 이어집니다. 기관에서는 직접 참여하는 작업과 강사가 맡는 장비 작업을 구분해 상담하면 좋습니다."
+        ],
+        "images": [
+          {
+            "src": "/images/blog/school-enamel-class-process-02.jpg",
+            "alt": "검은 원형 바탕 위에 색색의 유약 조각을 배치한 소성 전 작업 2",
+            "caption": "전산기계고 칠보 수업에서 유약을 올린 소성 전 작업 모습. 완성작 사진이 아닙니다.",
+            "width": 480,
+            "height": 277,
+            "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220793358544"
+          },
+          {
+            "src": "/images/blog/school-enamel-class-process-03.jpg",
+            "alt": "다양한 색의 유약이 놓인 원형 칠보 소성 전 작업 3",
+            "caption": "전산기계고 칠보 수업에서 유약을 올린 소성 전 작업 모습. 완성작 사진이 아닙니다.",
+            "width": 480,
+            "height": 277,
+            "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220793358544"
+          }
         ]
       },
       {
@@ -517,7 +613,15 @@ const archiveArticles: Article[] = [
         "href": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220793358544&categoryNo=0&parentCategoryNo=0&viewDate=&currentPage=1&postListTopCurrentPage=&from=postList",
         "label": "네이버 원문 · 2016.08.22 · [유정공방]청주칠보수업 거울 브로치 만들기/ 전산기계고"
       }
-    ]
+    ],
+    "thumbnail": {
+      "src": "/images/blog/school-enamel-class-process-01.jpg",
+      "alt": "검은 원형 바탕에 여러 색의 칠보 유약을 올린 소성 전 작업 1",
+      "caption": "전산기계고 칠보 수업에서 유약을 올린 소성 전 작업 모습. 완성작 사진이 아닙니다.",
+      "width": 480,
+      "height": 277,
+      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220793358544"
+    }
   },
   {
     "slug": "seongan-craft-experience-record",
@@ -546,6 +650,16 @@ const archiveArticles: Article[] = [
         "title": "2016년 5월의 체험을 남긴 글",
         "paragraphs": [
           "2016년 8월에 게시된 원문은 2016년 5월 21일의 공예체험을 기록합니다. 블로그 게시일과 실제 활동일은 다르므로 두 날짜를 구분합니다. 이 기록은 현재 성안길에서 정기 체험을 운영한다는 안내가 아닙니다."
+        ],
+        "images": [
+          {
+            "src": "/images/blog/seongan-craft-experience-record-01.jpg",
+            "alt": "작은 프라이팬에 담긴 폴리머 미니어처 피자",
+            "caption": "성안길 공예체험 프로그램의 폴리머 미니어처 피자.",
+            "width": 222,
+            "height": 154,
+            "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220793350163"
+          }
         ]
       },
       {
@@ -580,7 +694,15 @@ const archiveArticles: Article[] = [
         "href": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220793350163&categoryNo=0&parentCategoryNo=0&viewDate=&currentPage=1&postListTopCurrentPage=&from=postList",
         "label": "네이버 원문 · 2016.08.22 · [청주유정공방]성안길청주공예체험 폴리머미니어쳐 냅킨미니거울 곰돌이인형"
       }
-    ]
+    ],
+    "thumbnail": {
+      "src": "/images/blog/seongan-craft-experience-record-02.jpg",
+      "alt": "미니 프라이팬 바탕과 공예 재료를 펼쳐 놓은 준비 테이블",
+      "caption": "성안길 공예체험을 위해 미니 프라이팬 바탕과 도구를 준비한 모습.",
+      "width": 585,
+      "height": 377,
+      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=220793350163"
+    }
   },
   {
     "slug": "jochiwon-flea-market-artwork",
@@ -643,7 +765,15 @@ const archiveArticles: Article[] = [
         "href": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=221305388301&categoryNo=0&parentCategoryNo=0&viewDate=&currentPage=1&postListTopCurrentPage=&from=postList",
         "label": "네이버 원문 · 2018.06.24 · 유정아트공방 세종시특산품테마축제 마실축제단 플리마켓"
       }
-    ]
+    ],
+    "thumbnail": {
+      "src": "/images/blog/jochiwon-flea-market-artwork-01.jpg",
+      "alt": "유정아트공방의 칠보·원석 브로치와 공예 장신구 진열대",
+      "caption": "세종시 특산품 테마축제 플리마켓에 선보인 유정아트공방의 칠보·원석 브로치와 장신구.",
+      "width": 773,
+      "height": 580,
+      "sourceUrl": "https://blog.naver.com/PostView.naver?blogId=yoojeongart&logNo=221305388301"
+    }
   }
 ];
 
