@@ -2,6 +2,7 @@
 // restore-build-marker
 
 import Link from 'next/link';
+import { AnalyticsConsent } from './analytics-consent';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -90,7 +91,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="footer-links"><b>PROGRAM</b><Link href="/craft">공예클래스</Link><Link href="/group-class">출강·단체수업</Link><Link href="/healing-art">감성예술</Link><Link href="/ai-class">AI 활용교육</Link></div>
         <div className="footer-links"><b>EXPLORE</b><a href="https://smartstore.naver.com/yjgongbang" target="_blank" rel="noopener noreferrer" aria-label="작품샵 · 네이버 스마트스토어 (새 창)">작품샵</a><Link href="/gallery">갤러리</Link><Link href="/blog">블로그</Link><Link href="/contact">문의·예약</Link></div>
       </div>
-      <div className="footer-bottom"><small>© 2026 HARIN CULTURE & ARTS. All rights reserved.</small><Link href="/contact">프로그램·작품 문의</Link></div>
+      <div className="footer-bottom"><small>© 2026 HARIN CULTURE & ARTS. All rights reserved.</small><span style={{display:"flex",flexWrap:"wrap",gap:16,alignItems:"center"}}><Link href="/contact">프로그램·작품 문의</Link><Link href="/privacy">개인정보 처리방침</Link><AnalyticsConsent/></span></div>
     </footer>
   </>;
 }

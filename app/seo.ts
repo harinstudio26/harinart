@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const siteUrl = 'https://harinart.vercel.app';
+export const siteUrl = 'https://www.harinarts.com';
 
 export function pageMetadata(
   path: string,
