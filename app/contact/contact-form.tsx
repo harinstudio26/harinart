@@ -1,6 +1,7 @@
 'use client';
 
 import { SubmitEvent, useRef, useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 
 const inquiryTypes = ['수강·체험 문의','출강·단체수업','AI 활용교육','타로·감성예술','작품 구매','주문제작','협업 문의','기타'];
@@ -57,7 +58,8 @@ export function ContactForm({initialType, initialInterest}:{initialType:string;i
         <label>희망 일정<input name="date" type="date"/></label>
         <label>예상 인원<input name="headcount" type="number" min="1" max="99999" placeholder="예: 10"/></label>
         <label className="full">문의 내용 <b>*</b><textarea name="message" rows={7} required maxLength={20000} placeholder="궁금한 점과 원하는 방향을 자세히 남겨주세요" aria-invalid={!!errors.message}/>{errors.message&&<small>{errors.message}</small>}</label>
-        <label className="privacy full"><input name="privacy" type="checkbox" required/><span><b>*</b> 개인정보 수집·이용에 동의합니다.<small>문의 상담을 위해 입력한 정보를 수집하며 상담 목적으로만 이용합니다.</small></span></label>
+        <label className="privacy full"><input name="privacy" type="checkbox" required/><span><b>*</b> 개인정보 수집·이용에 동의합니다.<small>필수: 이름·연락처·문의 유형·내용. 선택: 이메일·관심 분야·일정·인원. 상담 목적으로 이용하며 목적 달성 후 불필요해지면 파기합니다. 동의를 거부할 수 있으나 양식 접수는 제한됩니다.</small></span></label>
+        <p className="full" style={{fontSize:14}}><Link href="/privacy">개인정보 처리방침·보관 및 권리 안내 자세히 보기</Link></p>
         <button className="button contact-submit full" type="submit" disabled={pending||success}>{pending?'접수 중입니다…':success?'접수 완료':'문의 접수하기'} <ArrowRight size={17}/></button>
         {message&&<p className="form-status full" role={success?'status':'alert'}>{message}</p>}
       </form>
