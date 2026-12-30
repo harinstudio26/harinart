@@ -8,7 +8,7 @@ import { analyticsBootstrap } from './analytics-bootstrap';
 export const metadata: Metadata = {
   verification: {     google: 'GyjH5z0YJE2MHCI5WC_xyplv9iEYMf9lRQ2fJJHzf6E',
     other: {
-      'naver-site-verification': 'fa02b4cb78c160ba7c721e39a85eca7b69516c2f',
+      'naver-site-verification': ['fa02b4cb78c160ba7c721e39a85eca7b69516c2f', '0664e91767f9d0f801dc9eb43df675fff8d4ed2f'],
     },
   },
   metadataBase: new URL('https://www.harinarts.com'),
