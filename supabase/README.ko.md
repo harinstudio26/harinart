@@ -63,4 +63,4 @@ bootstrap.sql은 CI 전용 auth.uid/auth.users/storage 스텁 및 의도적으�
 
 검증 범위: 시드 멱등성, 안전한 함수 소유권/search_path, 메타데이터 역할 상승 차단, 마지막 관리자 보존, 비공개 개인정보·소유자 전용·초안·숨김/학생/구매 접근, 카테고리 교차 연결, 작성자 불변, 발행/고정/상태 제한, 본인 프로필 범위, 첨부 3MiB/5개/경로, 서버 전용 Storage 쓰기와 기존 정책 우회 방어, 관리자 답변, 검증 주문/만료/취소, 일별 조회 중복 제거, 집계 접근, 시간당 쓰기·업로드 제한.
 
-주의: 이 환경에서는 실제 Postgres 실행기를 사용할 수 없어 DB 통합 테스트 실행 결과를 확인하지 못했습니다. SQL 파일 정적 검토와 실행용 테스트를 제공한 상태이며 CI 통과 후 운영 적용하세요.
+검증 기록: GitHub Actions 실행 #2(a51f57c)에서 폐기용 PostgreSQL 16에 마이그레이션을 2회 적용하고 integration.sql의 RLS 행동 검사가 통과했습니다. TypeScript, 입력·파일·개인정보 21개 회귀 검사, Next production build와 미설정 경로 검사도 통과했습니다. 실행 증거: https://github.com/harinstudio26/harinart/actions/runs/52757116995 . 실제 Supabase 프로젝트·Auth 메일·Storage 연결에 대한 검증은 아직 수행하지 않았으므로 운영 적용 전 별도로 확인하세요.

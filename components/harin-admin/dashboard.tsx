@@ -59,7 +59,7 @@ export default function AdminDashboard() {
     finally { setBusy(false); }
   }
   const admin = (entity: string, operation: string, values: Record<string, unknown>, id?: string) => request('/admin', { entity, operation, id, values });
-  return <main className="ha-wrap" id="harin-admin-main">
+  return <div className="ha-wrap" id="harin-admin-main">
     <header className="ha-header"><div><p className="ha-eyebrow">HARIN CULTURE & ARTS</p><h1>운영 관리실</h1><p>게시판부터 수강생 자료까지, 안전하게 관리합니다.</p></div><div className="ha-actions"><Link href="/boards">게시판 보기</Link><Link href="/account">내 계정</Link></div></header>
     {state === 'loading' && <section className="ha-panel" role="status" aria-live="polite"><h2>관리자 권한 확인 중</h2><p>로그인 상태와 실제 운영 데이터를 불러오고 있습니다.</p></section>}
     {state === 'notconfigured' && <section className="ha-panel"><h2>게시판 연결이 필요합니다</h2><p>Supabase 설정이 완료되지 않아 관리 기능을 사용할 수 없습니다. 서버 환경 설정과 데이터베이스 마이그레이션을 확인해 주세요.</p><button onClick={() => void load()}>다시 확인</button></section>}
@@ -79,7 +79,7 @@ export default function AdminDashboard() {
         {tab === 'stats' && <Statistics stats={data.stats} boards={data.boards} posts={data.posts} />}
       </div><p className="ha-help ha-footnote">관리 화면은 검색에 노출되지 않도록 설정되어 있습니다. 모든 변경과 자료 접근은 서버에서 관리자 권한을 다시 확인합니다.</p>
     </>}
-  </main>;
+  </div>;
 }
 type Shared = { data: AdminData; busy: boolean; mutate: (action: () => Promise<unknown>, success: string) => Promise<boolean>; admin?: (entity: string, operation: string, values: Record<string, unknown>, id?: string) => Promise<unknown> };
 type Managed = Shared & { admin: NonNullable<Shared['admin']> };
