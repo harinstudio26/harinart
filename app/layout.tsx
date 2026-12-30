@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 import './shop.css';
 import './real-photos.css';
+import './community.css';
+import './admin.css';
+import './board-menu.css';
 import { SiteShell } from './site-shell';
 import { analyticsBootstrap } from './analytics-bootstrap';
 

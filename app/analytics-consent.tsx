@@ -58,7 +58,7 @@ export function AnalyticsConsent() {
 
   useEffect(() => {
     if (!ready) return;
-    if (choice === 'accepted' && !/^\/(contact|privacy)(\/|$)/.test(pathname)) {
+    if (choice === 'accepted' && !/^\/(contact|privacy|account|admin|boards)(\/|$)/.test(pathname)) {
       window.harinAnalytics?.start();
       window.harinAnalytics?.page(pathname);
     } else {
