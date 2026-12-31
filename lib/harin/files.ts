@@ -14,7 +14,8 @@ async function storageWrite(path: string, init: RequestInit) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key || key === config.key) throw new HarinError('첨부파일 저장소의 서버 전용 연결 설정이 필요합니다. 관리자에게 문의해 주세요.', 503);
   const headers = new Headers(init.headers); headers.set('apikey', key);
-  if (key.split('.').length === 3) headers.set('Authorization', `Bearer ${key}`);
+  // Storage requires this header even when the server key uses the newer opaque format.
+  headers.set('Authorization', `Bearer ${key}`);
   return fetch(`${config.url}/storage/v1${path}`, { ...init, headers, cache: 'no-store', signal: AbortSignal.timeout(25000) });
 }
 export function canEdit(post: Post, session: Session | null) {
