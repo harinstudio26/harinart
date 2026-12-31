@@ -1,7 +1,7 @@
 name: Harin board safety checks
 on:
   push:
-    branches: ['feature/supabase-boards-20261230']
+    branches: ['main', 'feature/supabase-boards-20261230', 'fix/resources-only-20261231']
   pull_request:
     branches: [main]
 permissions:
@@ -53,6 +53,7 @@ jobs:
             sleep 2
           done
           node -e "const x=JSON.parse(require('fs').readFileSync('/tmp/harin-auth.json'));if(x.data.configured!==false||x.data.user!==null)process.exit(1)"
-          curl --fail --silent http://localhost:3000/boards | grep -q '함께 배우고, 나누고, 이어갑니다'
+          curl --fail --silent --location http://localhost:3000/boards | grep -q 'HARIN LIBRARY'
+          curl --fail --silent http://localhost:3000/ | grep -q '자료실'
           curl --fail --silent http://localhost:3000/admin | grep -q 'noindex'
           test "$(curl --silent --output /tmp/harin-origin.json --write-out '%{http_code}' -X POST http://localhost:3000/api/harin/auth -H 'Origin: https://untrusted.example' -H 'Content-Type: application/json' --data '{"action":"logout"}')" = '403'
