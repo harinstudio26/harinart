@@ -49,7 +49,8 @@ select harin_test.denied($s$delete from public.harin_boards where slug='notices'
 reset role;
 select set_config('request.jwt.claim.sub','',true);
 set local role anon;
-select harin_test.ok((select count(*)=1 from public.harin_posts),'anon only public post, board and post permissions AND');
+select harin_test.ok((select count(*)=1 from public.harin_posts),'anon reads public post without entitlement-table permission');
+select harin_test.ok((select count(*)=1 from public.harin_posts where id='10000000-0000-0000-0000-000000000001'),'anon can read the public post row directly');
 select harin_test.ok((select count(*)=13 from public.harin_boards),'visible board menu metadata includes login invitations');
 select harin_test.ok((select count(*)=1 from public.harin_attachments),'private attachment metadata hidden');
 select harin_test.ok((select count(*)=1 from storage.objects where bucket_id='harin-board-files'),'storage fence defeats legacy permissive read');
@@ -89,6 +90,12 @@ select harin_test.ok((select count(*)=0 from public.harin_events),'raw event row
 select harin_test.denied($s$insert into public.harin_events(post_id,event_type,visitor_key) values('10000000-0000-0000-0000-000000000001','view','fake')$s$,'raw event inserts denied');
 insert into public.harin_posts(id,board_id,author_id,author_name,title,body) select '10000000-0000-0000-0000-000000000012',id,auth.uid(),'spoofed','내 초안','초안' from public.harin_boards where slug='reviews';
 select harin_test.ok((select not published and not pinned and author_name='변경 회원' from public.harin_posts where id='10000000-0000-0000-0000-000000000012'),'member submission draft and name from profile');
+with inserted as (
+ insert into public.harin_posts(id,board_id,author_id,author_name,title,body)
+ select '10000000-0000-0000-0000-000000000014',id,auth.uid(),'spoofed','RETURNING 초안','본문'
+ from public.harin_boards where slug='reviews'
+ returning id,author_id
+) select harin_test.ok((select id='10000000-0000-0000-0000-000000000014' and author_id=auth.uid() from inserted),'authenticated draft INSERT RETURNING yields row id and preserves authenticated owner');
 update public.harin_posts set body='수정 초안' where id='10000000-0000-0000-0000-000000000012';
 select harin_test.denied($s$update public.harin_posts set published=true where id='10000000-0000-0000-0000-000000000012'$s$,'cannot self publish');
 select harin_test.denied($s$update public.harin_posts set pinned=true where id='10000000-0000-0000-0000-000000000012'$s$,'cannot self pin');
@@ -101,6 +108,12 @@ select harin_test.denied($s$update public.harin_posts set category_id=(select id
 select harin_test.denied($s$insert into public.harin_posts(board_id,author_id,author_name,title) select id,auth.uid(),'x','no consent' from public.harin_boards where slug='inquiries'$s$,'private inquiry requires boolean consent');
 insert into public.harin_posts(id,board_id,author_id,author_name,title,details) select '10000000-0000-0000-0000-000000000013',id,auth.uid(),'x','비공개 문의','{"consent":true}' from public.harin_boards where slug='inquiries';
 select harin_test.ok((select access='owner' and status='received' and not published from public.harin_posts where id='10000000-0000-0000-0000-000000000013'),'private initial state enforced');
+with inserted as (
+ insert into public.harin_posts(id,board_id,author_id,author_name,title,details)
+ select '10000000-0000-0000-0000-000000000015',id,auth.uid(),'spoofed','RETURNING 문의','{"consent":true,"phone":"private"}'
+ from public.harin_boards where slug='inquiries'
+ returning id,author_id,access,status,published
+) select harin_test.ok((select id='10000000-0000-0000-0000-000000000015' and author_id=auth.uid() and access='owner' and status='received' and not published from inserted),'consented private inquiry INSERT RETURNING yields id and enforces private state');
 select harin_test.denied($s$insert into public.harin_posts(board_id,author_id,author_name,title,published) select id,auth.uid(),'x','publish bypass',true from public.harin_boards where slug='reviews'$s$,'cannot publish on insert');
 select harin_test.denied($s$insert into public.harin_posts(board_id,author_id,author_name,title) select id,auth.uid(),'x','admin-only' from public.harin_boards where slug='notices'$s$,'admin board write blocked');
 select harin_test.denied($s$insert into public.harin_posts(board_id,author_id,author_name,title) select id,'00000000-0000-0000-0000-000000000003','x','spoof' from public.harin_boards where slug='reviews'$s$,'cannot spoof author insert');
