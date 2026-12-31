@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+/* Pretendard variable font, SIL Open Font License 1.1. */
+@font-face{font-family:'Pretendard';font-style:normal;font-weight:100 900;font-display:swap;src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2');}
+
+
 :root{
   --bg:#fcfaf6;--surface:#f4eee7;--surface-2:#efe5dc;--surface-3:#e8ddd3;
   --text:#2b211b;--muted:#756a62;--primary:#70482e;--primary-dark:#563724;--accent:#b67d61;
@@ -244,3 +248,52 @@ main:has(> .hero) > .final-cta .light {
 
 /* Full-card journal links keep keyboard navigation on a single meaningful title. */
 .blog-clickable-card{position:relative}.blog-clickable-card h3 a::after{content:'';position:absolute;inset:0}.blog-clickable-card:focus-within{outline:2px solid var(--primary);outline-offset:4px}.blog-clickable-card:hover{border-color:var(--primary)}.blog-list .blog-ai-label{font-size:.8125rem;line-height:1.6;margin-top:8px}.blog-list .blog-read-label{font-size:1rem;text-decoration:underline;margin-bottom:20px;color:var(--primary)}
+
+/* Clear, larger Korean typography. Content, photos and destinations stay unchanged. */
+:root{--font-sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;--muted:#625850}
+body{font-family:var(--font-sans);font-size:1.25rem;line-height:1.75;letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-sans);font-weight:750;line-height:1.32;letter-spacing:-.035em;text-wrap:balance;word-break:keep-all}
+h2{font-size:clamp(2.25rem,3.15vw,3.375rem)}
+.logo b{font-family:var(--font-sans);font-size:1.75rem;font-weight:800;letter-spacing:-.055em}
+.logo small{font-size:.875rem;letter-spacing:.08em}
+.header{height:92px}.logo{min-width:230px}
+.desktop-nav{font-size:1.25rem;font-weight:650;gap:14px;line-height:1.5}
+.desktop-nav>a,.nav-trigger{min-height:48px}.nav-trigger{font-weight:650}
+.desktop-nav .nav-submenu a,.mobile-nav .nav-submenu a{font-size:1.1875rem;line-height:1.6}
+.eyebrow{font-size:1rem;font-weight:700;letter-spacing:.12em}
+.hero{grid-template-columns:minmax(0,1.04fr) minmax(0,1.16fr);gap:48px;padding-block:72px 80px}
+.hero-copy{padding-left:0}
+.hero h1{font-size:clamp(3.5rem,4.9vw,4.5rem);font-weight:800;line-height:1.2;letter-spacing:-.05em;max-width:650px}
+.hero .lead{font-size:1.375rem;line-height:1.8;letter-spacing:-.025em;margin:26px 0 32px}
+.hero-image{height:480px}.hero-image p{font-family:var(--font-sans);font-size:1.25rem;font-weight:550}
+.button,.nav-cta,.text-link,.service-card b{font-size:1.25rem;font-weight:650;line-height:1.5;min-height:50px}
+.hero-tags span{font-size:1.125rem;line-height:1.5;padding:8px 11px}
+.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}
+.service-card h3{font-size:1.625rem;line-height:1.4}
+.service-card p,.purpose-card>p:not(.eyebrow),.program p,.about-grid .program p,.guide-list p,.posts p,.step-grid p,.blog-list p{font-size:1.25rem;line-height:1.8}
+.purpose-card h3,.program h3,.posts h3,.step-grid h3,.blog-list h3{font-size:1.75rem;line-height:1.4}
+.purpose-card>span,.values span,.chips span,.page-summary b,.process-steps span{font-size:1.25rem}
+.guide-list h3{font-size:1.5rem}.page-cta h3{font-size:1.875rem}
+.page-hero h1{font-size:clamp(3rem,4.7vw,4.75rem);font-weight:800}
+.gallery-visual b{font-family:var(--font-sans);font-weight:750}
+.proof-strip{font-size:1rem;letter-spacing:.1em;line-height:1.6}
+.footer-links a,.footer-brand p{font-size:1.1875rem;line-height:1.75}
+.footer-bottom small,.footer-bottom a{font-size:1rem;line-height:1.65}
+.blog-list .blog-ai-label{font-size:1rem}.blog-list .blog-read-label{font-size:1.125rem}
+@media(max-width:1400px){.mobile-nav{top:92px;max-height:calc(100dvh - 92px);font-size:1.25rem;font-weight:600}.mobile-nav .nav-trigger{font-size:1.25rem}}
+@media(min-width:1401px){.nav{max-width:1480px;gap:18px}.desktop-nav{gap:14px}}
+@media(min-width:761px) and (max-width:1100px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}.hero h1{font-size:clamp(2.75rem,4.8vw,3.5rem)}.hero .lead{font-size:1.25rem}.hero-image{height:460px}}
+@media(max-width:760px){
+ body{font-size:1.1875rem;line-height:1.8}
+ .header{height:84px}.logo{min-width:0}.logo b{font-size:1.625rem}.logo small{font-size:.8125rem}
+ .mobile-nav{top:84px;max-height:calc(100dvh - 84px);padding:16px 20px}
+ .hero{padding:42px 20px 52px;gap:34px}.hero h1{font-size:clamp(2.5rem,10.8vw,3.25rem);line-height:1.25}
+ .hero .lead{font-size:1.25rem;line-height:1.8;margin:22px 0 28px}.hero-image{height:320px}
+ h2{font-size:clamp(2.25rem,8vw,2.75rem)}.content-heading h2{font-size:2.25rem}
+ .page-hero h1{font-size:clamp(2.625rem,10.5vw,3.375rem)}
+ .service-card h3{font-size:1.5rem}.purpose-card h3,.program h3,.posts h3,.step-grid h3,.blog-list h3{font-size:1.625rem}
+ .service-card p,.purpose-card>p:not(.eyebrow),.program p,.about-grid .program p,.guide-list p,.posts p,.step-grid p,.blog-list p{font-size:1.1875rem}
+ .button,.nav-cta,.text-link,.service-card b{font-size:1.1875rem}.hero-tags span{font-size:1.0625rem}
+ .service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.final-cta h2{font-size:2.625rem}
+}
+@media(max-width:520px){.service-grid{grid-template-columns:1fr}}
