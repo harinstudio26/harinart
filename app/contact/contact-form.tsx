@@ -24,17 +24,18 @@ export function ContactForm({initialType, initialInterest}:{initialType:string;i
 
   async function handleSubmit(event:SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form=event.currentTarget;
     if(busy.current||success)return;
     busy.current=true;setPending(true);setMessage('');setErrors({});
     try {
       let response:Response;
-      try {response=await fetch('/api/contact',{method:'POST',body:new FormData(event.currentTarget)});}
+      try {response=await fetch('/api/contact',{method:'POST',body:new FormData(form)});}
       catch {throw Error('네트워크 연결을 확인한 뒤 다시 시도해 주세요.');}
       const result=await response.json().catch(()=>null) as ContactResult|null;
       if(!result)throw Error('문의 접수 결과를 확인하지 못했습니다. 다시 시도해 주세요.');
       if(!response.ok){if(result.field&&result.error)setErrors({[result.field]:result.error});throw Error(result.error||'문의가 접수되지 않았습니다. 다시 시도해 주세요.');}
       if(result.ok!==true)throw Error('문의 접수 결과를 확인하지 못했습니다. 다시 시도해 주세요.');
-      setMessage(result.message||'문의가 정상적으로 접수되었습니다.');setSuccess(true);event.currentTarget.reset();
+      setMessage(result.message||'문의가 정상적으로 접수되었습니다.');setSuccess(true);form.reset();
     }catch(error){setMessage(error instanceof Error?error.message:'문의가 접수되지 않았습니다. 다시 시도해 주세요.');}
     finally{busy.current=false;setPending(false);}
   }
