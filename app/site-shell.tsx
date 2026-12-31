@@ -2,7 +2,6 @@
 // restore-build-marker
 
 import Link from 'next/link';
-import { CommunityMenu } from '../components/community-menu';
 import { AnalyticsConsent } from './analytics-consent';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
@@ -15,7 +14,7 @@ const nav = [
   {label:'감성예술', href:'/healing-art', items:['타로 리딩 · 타로 교육','캘리그라피','어반스케치','감성 · 힐링 프로그램']},
   {label:'AI활용교육', href:'/ai-class', items:['AI 이미지 만들기','작품 홍보 이미지','블로그 글 작성','SNS · 릴스 콘텐츠','상세페이지','강의자료','AI 마케팅 활용','라이브 방송 활용']},
   {label:'작품샵', href:'https://smartstore.naver.com/yjgongbang'},
-  {label:'갤러리', href:'/gallery'}, {label:'블로그', href:'/blog'}, {label:'문의·예약', href:'/contact'},
+  {label:'갤러리', href:'/gallery'}, {label:'블로그', href:'/blog'}, {label:'자료실', href:'/boards/resources'}, {label:'문의·예약', href:'/contact'},
 ];
 
 function HeaderNav({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate: () => void }) {
@@ -85,7 +84,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </div>
       {open && <HeaderNav mobile onNavigate={() => setOpen(false)}/>}
     </header>
-    <CommunityMenu/>
     <main id="main-content" tabIndex={-1}>{children}</main>
     <footer>
       <div className="footer-grid">
