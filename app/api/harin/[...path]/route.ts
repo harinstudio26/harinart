@@ -32,7 +32,7 @@ function sameOrigin(request: Request) {
   if (!origin || origin !== new URL(request.url).origin || request.headers.get('sec-fetch-site') === 'cross-site') throw new HarinError('허용되지 않은 요청입니다. 홈페이지에서 다시 시도해 주세요.', 403);
 }
 function visitorKey(request: Request, userId?: string) {
-  const secret = process.env.HARIN_EVENT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const secret = process.env.HARIN_EVENT_SECRET;
   if (!secret) return null; // Do not persist raw IP addresses or derive identifiers with a public key.
   const address = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 100);
   const source = userId ? `user:${userId}` : address ? `ip:${address}` : '';

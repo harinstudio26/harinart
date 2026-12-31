@@ -35,8 +35,10 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Type check
         run: pnpm exec tsc --noEmit
-      - name: Input, file and privacy regressions
-        run: node tests/harin-validation.mjs
+      - name: Input, file, privacy and S3 compatibility regressions
+        run: |
+          node tests/harin-validation.mjs
+          node tests/harin-s3.mjs
       - name: RLS and migration replay in disposable database
         env:
           DATABASE_URL: postgresql://postgres:disposable-ci-password-only@localhost:5432/harin_board_test

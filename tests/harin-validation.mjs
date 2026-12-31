@@ -36,5 +36,8 @@ check('GA4 excludes account admin and boards',()=>{assert.match(bootstrap,/conta
 async function files(dir){let out=[];for(const entry of await readdir(dir,{withFileTypes:true})){const p=join(dir,entry.name);if(entry.isDirectory())out.push(...await files(p));else if(/\.(tsx?|mjs)$/.test(entry.name))out.push(p);}return out;}
 const clientFiles=(await files(join(root,'components'))).filter(p=>p.includes('harin')||p.includes('community-menu'));
 check('no service key in client components',()=>{});
-for(const file of clientFiles){const t=await readFile(file,'utf8');assert.doesNotMatch(t,/SUPABASE_SERVICE_ROLE_KEY|sb_secret_|service_role/);}
+for(const file of clientFiles){const t=await readFile(file,'utf8');assert.doesNotMatch(t,/SUPABASE_SERVICE_ROLE_KEY|SUPABASE_S3_|HARIN_EVENT_SECRET|sb_secret_|service_role/);}
+const storageHelper=await readFile(join(root,'lib/harin/files.ts'),'utf8');
+check('Storage writes use server-only S3 without a legacy JWT key',()=>{assert.match(storageHelper,/s3WriteObject/);assert.match(storageHelper,/hasS3Configuration/);assert.doesNotMatch(storageHelper,/SUPABASE_SERVICE_ROLE_KEY|Bearer \$\{key\}/);});
+check('event identifiers use a dedicated server secret',()=>{assert.match(route,/const secret = process\.env\.HARIN_EVENT_SECRET;/);assert.doesNotMatch(route,/process\.env\.SUPABASE_SERVICE_ROLE_KEY/);});
 console.log(JSON.stringify({passed,clientFilesScanned:clientFiles.length}));

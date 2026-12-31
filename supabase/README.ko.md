@@ -24,14 +24,14 @@ end $$;
 로그인한 관리자는 관리자 화면에서 학생·회원·관리자 역할을 관리합니다. 마지막 관리자 한 명을 강등하거나 삭제할 수 없습니다. 먼저 다른 계정을 관리자로 지정해야 합니다. auth 메타데이터 role 값은 어떤 권한도 부여하지 않습니다. 역할 행의 사용자 식별자는 변경할 수 없고 변경 시각은 DB에서 기록합니다.
 
 ## 서버 환경과 Storage 흐름
-- 공개 Supabase URL/anon key와 서버 전용 SUPABASE_SERVICE_ROLE_KEY가 필요합니다. 비밀 키는 NEXT_PUBLIC_ 접두사를 쓰지 않으며 브라우저·응답·로그에 노출하지 마세요.
-- DB 조회/변경은 사용자의 JWT로 요청합니다. service role로 앱 DB 조회를 대신하지 마세요. service role은 서버에서 검증을 끝낸 Storage 쓰기/삭제에만 사용합니다.
+- 공개 Supabase URL/publishable key와 서버 전용 SUPABASE_S3_ENDPOINT, SUPABASE_S3_REGION, SUPABASE_S3_ACCESS_KEY_ID, SUPABASE_S3_SECRET_ACCESS_KEY가 필요합니다. Storage → S3에서 표시된 접속 정보를 사용합니다. HARIN_EVENT_SECRET은 비식별 통계용으로 별도 생성합니다. 비밀 키는 NEXT_PUBLIC_ 접두사를 쓰지 않으며 브라우저·응답·로그에 노출하지 마세요.
+- DB 조회/변경은 사용자의 JWT로 요청합니다. 서버 자격 증명으로 앱 DB 조회를 대신하지 마세요. S3 키는 모든 버킷에 접근하고 RLS를 우회하므로 서버에서 검증을 끝낸 Storage 쓰기/삭제에만 사용합니다. 레거시 service_role JWT나 sb_secret_ Bearer 전달은 사용하지 않습니다.
 - 파일은 1개당 3MiB(3,145,728바이트), 게시글당 최대 5개입니다. 파일 개수는 부모 게시글 행 잠금으로 동시 업로드 때도 제한합니다.
 - 허용 MIME: JPEG, PNG, WebP, GIF, PDF, ZIP, DOCX, PPTX. HTML, SVG, JS, 임의 octet-stream, XLSX, HWP는 거부합니다. ZIP/Office 실제 내용 및 파일 서명 검증은 서버 책임입니다.
 - 먼저 사용자 JWT로 attachment 행을 만듭니다. 경로는 uploader UUID/post UUID/attachment UUID.확장자입니다. 업로더·부모·경로·MIME·크기는 생성 후 변경할 수 없습니다.
-- 그 다음 서버가 본문 바이트/서명/압축 파일 구조/권한을 검증하고 비밀 service role로 Storage에 업로드합니다. 실패하면 생성한 메타데이터를 삭제하고 실패를 사용자에게 표시합니다.
+- 그 다음 서버가 본문 바이트/서명/압축 파일 구조/권한을 검증하고 서버 전용 S3 인증으로 Storage에 업로드합니다. 실패하면 생성한 메타데이터를 삭제하고 실패를 사용자에게 표시합니다.
 - anon/authenticated는 정확히 일치하는 메타데이터가 있어도 Storage INSERT/UPDATE/DELETE를 직접 못 합니다. 기존 다른 permissive 정책이 있어도 Harin 버킷 restrictive 정책이 우회를 차단합니다. SELECT는 게시글/게시판 권한을 따릅니다.
-- 삭제는 사용자 JWT로 권한 확인 → service role로 Storage 객체 삭제 → 사용자 JWT로 attachment 행 삭제 순서입니다. 글 삭제 전에 첨부 객체들을 먼저 삭제하세요. DB cascade는 Storage 객체를 자동 정리하지 않습니다.
+- 삭제는 사용자 JWT로 권한 확인 → 서버 전용 S3 인증으로 Storage 객체 삭제 → 사용자 JWT로 attachment 행 삭제 순서입니다. 글 삭제 전에 첨부 객체들을 먼저 삭제하세요. DB cascade는 Storage 객체를 자동 정리하지 않습니다.
 - 서명 URL은 60초처럼 짧게 발급합니다. 이미 발급한 URL은 그 만료까지 유효할 수 있습니다. bucket은 절대 public으로 바꾸지 마세요.
 
 ## 접근 규칙
@@ -47,7 +47,7 @@ end $$;
 
 ## RPC 사용
 - harin_is_admin(), harin_can_read_post(uuid): 현재 요청 사용자 기준 boolean.
-- harin_record_event(p_post_id,p_event_type,p_attachment_id,p_visitor_key): view/download, 방문자 키 1~128자 필수. 서버에서 만든 비식별 UUID 쿠키를 사용하세요. view는 글/방문자/UTC일당 1회, download는 유효한 같은 글의 첨부를 지정해야 합니다. IP/이메일을 visitor_key에 넣지 마세요. 익명 통계 조작 방지는 별도 서버 속도 제한도 병행하세요.
+- harin_record_event(p_post_id,p_event_type,p_attachment_id,p_visitor_key): view/download, 방문자 키 1~128자 필수. 서버는 별도 HARIN_EVENT_SECRET으로 사용자 식별자 또는 IP와 UTC 날짜를 HMAC 처리한 비식별 값을 사용합니다. view는 글/방문자/UTC일당 1회, download는 유효한 같은 글의 첨부를 지정해야 합니다. IP/이메일을 visitor_key에 넣지 마세요. 익명 통계 조작 방지는 별도 서버 속도 제한도 병행하세요.
 - harin_post_counts(p_post_ids uuid[]): 최대 100개 ID. 읽을 수 있는 글만 post_id/views/downloads 반환합니다.
 - harin_stats(): 관리자 전용 totals 및 per_post 집계.
 - harin_rate_limit('write'|'upload'): 로그인 전용 시간당 write 30회/upload 60회. 원자적으로 증분하며 초과하면 false. 서버에서 각 변경 전에 호출하세요. 비공개 카운터는 클라이언트가 읽거나 초기화하지 못합니다. 오래된 카운터의 운영상 보존/삭제는 관리 작업으로 별도 수행하세요.
