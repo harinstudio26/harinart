@@ -2,6 +2,7 @@
 // restore-build-marker
 
 import Link from 'next/link';
+import { CommunityMenu } from '../components/community-menu';
 import { AnalyticsConsent } from './analytics-consent';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
@@ -84,6 +85,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       </div>
       {open && <HeaderNav mobile onNavigate={() => setOpen(false)}/>}
     </header>
+    <CommunityMenu/>
     <main id="main-content" tabIndex={-1}>{children}</main>
     <footer>
       <div className="footer-grid">

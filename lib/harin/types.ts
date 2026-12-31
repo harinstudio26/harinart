@@ -1,0 +1,9 @@
+export type Board = { id: string; slug: string; title: string; description: string; kind: string; nav_group: string; sort_order: number; enabled: boolean; menu_visible: boolean; read_access: string; write_access: string };
+export type Category = { id: string; board_id: string; name: string; sort_order: number };
+export type Post = { id: string; board_id: string; author_id: string; author_name: string; title: string; body: string; category_id: string | null; access: string; published: boolean; pinned: boolean; status: string; details: Record<string, unknown>; created_at: string; updated_at: string; views?: number; downloads?: number };
+export type Attachment = { id: string; post_id: string; uploader_id: string; filename: string; storage_path: string; mime_type: string; byte_size: number; alt_text: string; created_at: string };
+export type Reply = { id: string; post_id: string; admin_id: string; body: string; created_at: string; updated_at: string };
+export type HarinUser = { id: string; email: string; display_name: string; role: string };
+export type Profile = { id: string; display_name: string; created_at: string; role?: string };
+export type Entitlement = { id: string; user_id: string; post_id: string; order_reference: string; verification_note: string; verified_by: string; expires_at: string | null; created_at: string };
+export type Stats = { totals: { views: number; downloads: number }; per_post: { post_id: string; title: string; views: number; downloads: number }[] };
