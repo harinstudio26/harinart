@@ -14,7 +14,7 @@ const nav = [
   {label:'감성예술', href:'/healing-art', items:['타로 리딩 · 타로 교육','캘리그라피','어반스케치','감성 · 힐링 프로그램']},
   {label:'AI활용교육', href:'/ai-class', items:['AI 이미지 만들기','작품 홍보 이미지','블로그 글 작성','SNS · 릴스 콘텐츠','상세페이지','강의자료','AI 마케팅 활용','라이브 방송 활용']},
   {label:'작품샵', href:'https://smartstore.naver.com/yjgongbang'},
-  {label:'갤러리', href:'/gallery'}, {label:'블로그', href:'/blog'}, {label:'자료실', href:'/boards/resources'}, {label:'문의·예약', href:'/contact'},
+  {label:'갤러리', href:'/gallery'}, {label:'그림여행', href:'https://yj-art-trip-27.yoojeongart.chatgpt.site'}, {label:'블로그', href:'/blog'}, {label:'자료실', href:'/boards/resources'}, {label:'문의·예약', href:'/contact'},
 ];
 
 function HeaderNav({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate: () => void }) {
@@ -61,7 +61,7 @@ function HeaderNav({ mobile = false, onNavigate }: { mobile?: boolean; onNavigat
         </div>
       </div> : <Link key={href} href={href} onClick={navigate} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}
         target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
-        aria-label={external ? label+' · 네이버 스마트스토어 (새 창)' : undefined}>{label}</Link>;
+        aria-label={external ? label+(label==='작품샵'?' · 네이버 스마트스토어':' · 지도 영상 만들기')+' (새 창)' : undefined}>{label}</Link>;
     })}
   </nav>;
 }
@@ -89,7 +89,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <div className="footer-grid">
         <div className="footer-brand"><div className="logo"><b>하린문화예술</b><small>HARIN CULTURE & ARTS</small></div><p>손끝의 예술, 마음에 닿는 시간.<br/>배움과 창작이 일상으로 이어지는 문화예술을 만듭니다.</p></div>
         <div className="footer-links"><b>PROGRAM</b><Link href="/craft">공예클래스</Link><Link href="/group-class">출강·단체수업</Link><Link href="/healing-art">감성예술</Link><Link href="/ai-class">AI 활용교육</Link></div>
-        <div className="footer-links"><b>EXPLORE</b><a href="https://smartstore.naver.com/yjgongbang" target="_blank" rel="noopener noreferrer" aria-label="작품샵 · 네이버 스마트스토어 (새 창)">작품샵</a><Link href="/gallery">갤러리</Link><Link href="/blog">블로그</Link><Link href="/contact">문의·예약</Link></div>
+        <div className="footer-links"><b>EXPLORE</b><a href="https://smartstore.naver.com/yjgongbang" target="_blank" rel="noopener noreferrer" aria-label="작품샵 · 네이버 스마트스토어 (새 창)">작품샵</a><Link href="/gallery">갤러리</Link><a href="https://yj-art-trip-27.yoojeongart.chatgpt.site" target="_blank" rel="noopener noreferrer">그림여행 영상 만들기</a><Link href="/blog">블로그</Link><Link href="/contact">문의·예약</Link></div>
       </div>
       <div className="footer-bottom"><small>© 2026 HARIN CULTURE & ARTS. All rights reserved.</small><span style={{display:"flex",flexWrap:"wrap",gap:16,alignItems:"center"}}><Link href="/contact">프로그램·작품 문의</Link><Link href="/privacy">개인정보 처리방침</Link><AnalyticsConsent/></span></div>
     </footer>
